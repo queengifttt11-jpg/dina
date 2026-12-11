@@ -1,0 +1,860 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Teruntuk Kesayanganku fav person</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html,body{
+width:100%;
+height:100%;
+overflow:hidden;
+font-family:'Poppins',sans-serif;
+background:black;
+color:white;
+}
+
+/* VIDEO BACKGROUND */
+
+.bg-video{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-5;
+filter:brightness(.35);
+}
+
+.overlay{
+position:fixed;
+inset:0;
+background:linear-gradient(
+to bottom,
+rgba(40,0,0,.45),
+rgba(10,0,0,.92)
+);
+z-index:-4;
+}
+
+/* VHS EFFECT */
+
+.vhs{
+position:fixed;
+inset:0;
+pointer-events:none;
+background:repeating-linear-gradient(
+to bottom,
+rgba(255,255,255,.025) 0px,
+rgba(255,255,255,.025) 1px,
+transparent 1px,
+transparent 4px
+);
+mix-blend-mode:soft-light;
+z-index:999;
+}
+
+/* FLOATING HEART */
+
+.love-float{
+position:fixed;
+font-size:20px;
+pointer-events:none;
+animation:loveFall linear infinite;
+opacity:.8;
+z-index:3;
+will-change:transform,opacity;
+filter:drop-shadow(0 0 8px rgba(255,0,80,.5));
+}
+
+@keyframes loveFall{
+
+0%{
+transform:translateY(-10vh) translateX(0) rotate(0deg);
+opacity:0;
+}
+
+10%{
+opacity:1;
+}
+
+100%{
+transform:translateY(110vh) translateX(30px) rotate(360deg);
+opacity:0;
+}
+
+}
+
+/* PAGE */
+
+.page{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:20px;
+text-align:center;
+opacity:0;
+pointer-events:none;
+visibility:hidden;
+transition:opacity .7s ease;
+}
+
+.page.active{
+opacity:1;
+pointer-events:auto;
+visibility:visible;
+}
+
+/* TITLE */
+
+.title{
+font-family:'Playfair Display',serif;
+font-size:52px;
+margin-bottom:20px;
+color:#ffd6d6;
+text-shadow:
+0 0 10px rgba(255,80,80,.5),
+0 0 30px rgba(255,0,0,.4);
+}
+
+.subtitle{
+opacity:.85;
+margin-bottom:40px;
+color:#ffe6e6;
+max-width:600px;
+line-height:1.7;
+}
+
+/* LETTER */
+
+.letter{
+width:320px;
+height:220px;
+background:rgba(120,0,0,.18);
+border:1px solid rgba(255,180,180,.2);
+backdrop-filter:blur(12px);
+border-radius:20px;
+position:relative;
+cursor:pointer;
+transition:.5s;
+box-shadow:
+0 0 40px rgba(255,0,0,.2),
+0 0 100px rgba(255,0,0,.08);
+}
+
+.letter:hover{
+transform:scale(1.05);
+}
+
+.letter::before{
+content:'';
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+clip-path:polygon(0 0,50% 50%,100% 0);
+background:rgba(255,255,255,.08);
+border-radius:20px;
+}
+
+.letter-text{
+position:absolute;
+bottom:25px;
+width:100%;
+font-size:20px;
+letter-spacing:2px;
+}
+
+/* PIN */
+
+.pin-box{
+display:flex;
+gap:10px;
+margin-bottom:30px;
+}
+
+.pin-input{
+width:60px;
+height:70px;
+border:none;
+outline:none;
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,180,180,.2);
+border-radius:15px;
+text-align:center;
+font-size:30px;
+color:white;
+backdrop-filter:blur(10px);
+}
+
+/* BUTTON */
+
+.btn{
+padding:14px 35px;
+border:none;
+border-radius:30px;
+background:linear-gradient(
+45deg,
+#ff4d6d,
+#b30021
+);
+color:white;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 0 20px rgba(255,0,60,.4);
+text-decoration:none;
+display:inline-block;
+}
+
+.btn:hover{
+transform:scale(1.05);
+box-shadow:0 0 30px rgba(255,0,60,.6);
+}
+
+/* SPOTIFY */
+
+.spotify-wrapper{
+position:relative;
+width:90%;
+max-width:420px;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.spotify-glow{
+position:absolute;
+width:320px;
+height:320px;
+background:radial-gradient(
+circle,
+rgba(255,0,80,.25),
+transparent 70%
+);
+filter:blur(20px);
+z-index:0;
+animation:pulse 4s ease infinite;
+pointer-events:none;
+}
+
+@keyframes pulse{
+
+0%{
+transform:scale(1);
+opacity:.6;
+}
+
+50%{
+transform:scale(1.15);
+opacity:1;
+}
+
+100%{
+transform:scale(1);
+opacity:.6;
+}
+
+}
+
+.spotify-box{
+width:100%;
+padding:12px;
+backdrop-filter:blur(12px);
+border-radius:25px;
+overflow:hidden;
+background:rgba(80,0,0,.25);
+border:1px solid rgba(255,180,180,.15);
+box-shadow:
+0 0 60px rgba(255,0,0,.15),
+0 0 120px rgba(255,0,80,.08);
+position:relative;
+z-index:2;
+}
+
+/* SPOTIFY EMBED CONTAINER */
+
+#spotify-embed{
+width:100%;
+min-height:352px;
+border-radius:20px;
+overflow:hidden;
+}
+
+#spotify-embed iframe{
+width:100% !important;
+max-width:100% !important;
+border-radius:20px !important;
+}
+
+/* MUSIC STATUS */
+
+.music-status{
+font-size:12px;
+color:#ffd6d6;
+margin-top:12px;
+opacity:.8;
+}
+
+/* GALLERY */
+
+.gallery{
+display:flex;
+gap:20px;
+overflow-x:auto;
+padding:20px;
+width:100%;
+justify-content:center;
+scrollbar-width:thin;
+scrollbar-color:#ff4d6d transparent;
+-webkit-overflow-scrolling:touch;
+}
+
+.memory{
+position:relative;
+flex:0 0 auto;
+}
+
+.memory img{
+width:220px;
+height:320px;
+object-fit:cover;
+border-radius:20px;
+transition:.4s;
+box-shadow:0 0 30px rgba(255,0,0,.2);
+border:2px solid rgba(255,255,255,.08);
+}
+
+.memory img:hover{
+transform:scale(1.04);
+}
+
+.caption{
+margin-top:10px;
+font-size:14px;
+opacity:.8;
+color:#ffd6d6;
+}
+
+/* END */
+
+.end-box{
+max-width:700px;
+width:100%;
+max-height:85vh;
+overflow-y:auto;
+padding:30px;
+border-radius:25px;
+background:rgba(120,0,0,.15);
+backdrop-filter:blur(12px);
+border:1px solid rgba(255,255,255,.08);
+box-shadow:0 0 50px rgba(255,0,0,.12);
+scrollbar-width:thin;
+scrollbar-color:#ff4d6d transparent;
+}
+
+.end-text{
+font-size:40px;
+font-family:'Playfair Display',serif;
+line-height:1.5;
+color:#ffe6e6;
+text-shadow:0 0 20px rgba(255,0,0,.4);
+margin-bottom:20px;
+}
+
+.birthday-message{
+font-size:16px;
+line-height:2;
+opacity:.9;
+color:#ffdede;
+text-align:left;
+white-space:pre-line;
+}
+
+.signature{
+font-family:'Playfair Display',serif;
+font-size:23px;
+color:#ffd6d6;
+margin-top:20px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.title{
+font-size:38px;
+}
+
+.letter{
+width:280px;
+height:200px;
+}
+
+.gallery{
+justify-content:flex-start;
+}
+
+.memory img{
+width:180px;
+height:260px;
+}
+
+.end-text{
+font-size:30px;
+}
+
+.pin-box{
+gap:6px;
+}
+
+.pin-input{
+width:42px;
+height:58px;
+font-size:24px;
+}
+
+.end-box{
+padding:22px;
+}
+
+.birthday-message{
+font-size:14px;
+}
+
+.spotify-wrapper{
+width:95%;
+}
+
+.spotify-box{
+padding:8px;
+}
+
+#spotify-embed{
+min-height:352px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- VIDEO BACKGROUND -->
+
+<video autoplay muted loop playsinline preload="auto" class="bg-video">
+<source src="https://cdn.coverr.co/videos/coverr-rain-on-window-1564844978924?download=1080p" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+<div class="vhs"></div>
+
+<!-- PAGE 1 -->
+
+<section class="page active" id="page1">
+
+<h1 class="title">A Letter For You ❤️</h1>
+
+<p class="subtitle">
+Someone sent you a memory full of love...
+</p>
+
+<div class="letter" onclick="openLetter()">
+<div class="letter-text">OPEN 💌</div>
+</div>
+
+</section>
+
+<!-- PAGE 2 -->
+
+<section class="page" id="page2">
+
+<h1 class="title">Enter Your Secret PIN ❤️</h1>
+
+<p class="subtitle">
+Ada sesuatu yang spesial buat kamu...
+</p>
+
+<div class="pin-box">
+
+<input maxlength="1" inputmode="numeric" class="pin-input">
+<input maxlength="1" inputmode="numeric" class="pin-input">
+<input maxlength="1" inputmode="numeric" class="pin-input">
+<input maxlength="1" inputmode="numeric" class="pin-input">
+<input maxlength="1" inputmode="numeric" class="pin-input">
+<input maxlength="1" inputmode="numeric" class="pin-input">
+
+</div>
+
+<button class="btn" onclick="checkPin()">
+Unlock ❤️
+</button>
+
+<p id="wrongText" style="margin-top:20px;color:#ffb3b3;"></p>
+
+</section>
+
+<!-- PAGE 3 : SPOTIFY -->
+
+<section class="page" id="page3">
+
+<h1 class="title">Your Song ❤️</h1>
+
+<p class="subtitle">
+Every song reminds me of you.
+</p>
+
+<div class="spotify-wrapper">
+
+<div class="spotify-glow"></div>
+
+<div class="spotify-box">
+
+<!-- SPOTIFY API WILL LOAD PLAYER HERE -->
+
+<div id="spotify-embed"></div>
+
+</div>
+</div>
+
+<p class="music-status" id="musicStatus">
+♫ A special song for you 🤍
+</p>
+
+<br>
+
+<button class="btn" onclick="nextPage(4)">
+Continue
+</button>
+
+</section>
+
+<!-- PAGE 4 : GALLERY -->
+
+<section class="page" id="page4">
+
+<h1 class="title">Our Memories 📸</h1>
+
+<p class="subtitle">
+A little reminder of how special you are to me.
+</p>
+
+<div class="gallery">
+
+<div class="memory">
+<img src="foto1.jpg" alt="Foto 1">
+<div class="caption">maafin</div>
+</div>
+
+<div class="memory">
+<img src="foto2.jpg" alt="Foto 2">
+<div class="caption">aku</div>
+</div>
+
+<div class="memory">
+<img src="foto3.jpg" alt="Foto 3">
+<div class="caption">sayankuu</div>
+</div>
+
+<div class="memory">
+<img src="foto4.jpg" alt="Foto 4">
+<div class="caption">love</div>
+</div>
+
+<div class="memory">
+<img src="foto5.jpg" alt="Foto 5">
+<div class="caption">you</div>
+</div>
+
+</div>
+
+<br>
+
+<button class="btn" onclick="nextPage(5)">
+Final Message ❤️
+</button>
+
+</section>
+
+<!-- PAGE 5 : FINAL MESSAGE -->
+
+<section class="page" id="page5">
+
+<div class="end-box">
+
+<div class="end-text">
+For My Favorite Person 🤍
+</div>
+
+<div class="birthday-message">Halo Sayangkuu. apa kabar? baru 2 hari rasanya lama banget yaa. apakah kamu tidur dengan baik? makan dengan baik? atau tidur terus sambil mikirin aku HEHHE.... mau say sorry sama kamu karena nyebelin banget pasti aku dipikiran kamu.
+
+walaupun nyebelin tapi kita tetap saling mikirin kan? saling rindu jugakan? atau cuman aku aja?!🤨😡 iii gamauu. liat kita gini berasa pertama kali deket ga sih? kamu suka ngomel-ngomel tapi diem juga dan aku suka. semoga kamu gak happy gada aku, karena aku gitu juga. semoga aku tetap cantik dan kamu tetap jadi kamu yang aku suka.
+
+maafin aku sayangkuuuu</div>
+
+<div class="signature">
+love you sooooo 🤍
+</div>
+
+<br>
+
+<button class="btn" onclick="location.reload()">
+Replay ❤️
+</button>
+
+</div>
+
+</section>
+
+<script>
+
+/* =================================
+   SPOTIFY PLAYER
+================================= */
+
+let spotifyController = null;
+let musicRequested = false;
+let spotifyReady = false;
+
+/* SPOTIFY API CALLBACK */
+
+window.onSpotifyIframeApiReady = function(IFrameAPI){
+
+const element = document.getElementById('spotify-embed');
+
+const options = {
+uri:'spotify:track:5iNFwT632oCjJPR5xi3lHn',
+width:'100%',
+height:352
+};
+
+IFrameAPI.createController(
+element,
+options,
+function(controller){
+
+spotifyController = controller;
+spotifyReady = true;
+
+document.getElementById('musicStatus').innerText =
+'♫ Spotify player siap diputar 🤍';
+
+/* Jika tombol OPEN sudah ditekan */
+
+if(musicRequested){
+playSpotify();
+}
+
+}
+);
+
+};
+
+/* PLAY SPOTIFY */
+
+function playSpotify(){
+
+if(!spotifyController) return;
+
+try{
+
+spotifyController.play();
+
+document.getElementById('musicStatus').innerText =
+'♫ Now Playing on Spotify 🤍';
+
+}catch(error){
+
+document.getElementById('musicStatus').innerText =
+'Silakan tekan tombol Play pada Spotify 🤍';
+
+}
+
+}
+
+/* LOAD SPOTIFY API */
+
+(function(){
+
+const script = document.createElement('script');
+
+script.src = 'https://open.spotify.com/embed/iframe-api/v1';
+
+script.async = true;
+
+script.onerror = function(){
+
+document.getElementById('musicStatus').innerText =
+'Spotify gagal dimuat. Periksa koneksi internet kamu.';
+
+};
+
+document.body.appendChild(script);
+
+})();
+
+/* =================================
+   FLOATING HEARTS
+================================= */
+
+const loveIcons = [
+'❤️','💖','💕','💘','💗','🤍'
+];
+
+for(let i=0;i<16;i++){
+
+let love = document.createElement('div');
+
+love.classList.add('love-float');
+
+love.innerHTML =
+loveIcons[Math.floor(Math.random()*loveIcons.length)];
+
+love.style.left = Math.random()*100 + 'vw';
+
+love.style.animationDuration =
+(7 + Math.random()*8) + 's';
+
+love.style.animationDelay =
+(-Math.random()*12) + 's';
+
+love.style.fontSize =
+(15 + Math.random()*20) + 'px';
+
+document.body.appendChild(love);
+
+}
+
+/* =================================
+   PAGE NAVIGATION
+================================= */
+
+function nextPage(page){
+
+document.querySelectorAll('.page')
+.forEach(p=>p.classList.remove('active'));
+
+document.getElementById('page'+page)
+.classList.add('active');
+
+}
+
+/* =================================
+   OPEN LETTER + START MUSIC
+================================= */
+
+function openLetter(){
+
+/* Tandai bahwa pengguna sudah berinteraksi */
+
+musicRequested = true;
+
+/* Mulai musik Spotify */
+
+if(spotifyReady){
+
+playSpotify();
+
+}
+
+/* Pindah ke halaman PIN */
+
+nextPage(2);
+
+}
+
+/* =================================
+   PIN SYSTEM
+================================= */
+
+function checkPin(){
+
+let inputs =
+document.querySelectorAll('.pin-input');
+
+let pin = '';
+
+inputs.forEach(input=>{
+pin += input.value;
+});
+
+if(pin === '300526'){
+
+document.getElementById('wrongText').innerText = '';
+
+nextPage(3);
+
+}else{
+
+document.getElementById('wrongText').innerText =
+'Yahh salah password sayangkuu 🤭';
+
+navigator.vibrate?.(300);
+
+}
+
+}
+
+/* =================================
+   PIN AUTO MOVE
+================================= */
+
+const pinInputs =
+document.querySelectorAll('.pin-input');
+
+pinInputs.forEach((input,index)=>{
+
+input.addEventListener('input',()=>{
+
+input.value =
+input.value.replace(/[^0-9]/g,'');
+
+if(input.value && index < pinInputs.length-1){
+
+pinInputs[index+1].focus();
+
+}
+
+});
+
+input.addEventListener('keydown',(e)=>{
+
+if(
+e.key === 'Backspace' &&
+!input.value &&
+index > 0
+){
+
+pinInputs[index-1].focus();
+
+}
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
